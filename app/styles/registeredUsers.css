@@ -1,0 +1,142 @@
+
+.container-RU {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #020508, #00f2fe);
+}
+
+
+.card-RU {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  width: 800px;
+  max-width: 95%;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+
+.card-RU h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+
+.table-RU {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+
+.table-RU th {
+  background: linear-gradient(135deg, #020508, #00f2fe);
+  color: white;
+  padding: 10px;
+  text-align: left;
+}
+
+.table-RU td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+
+.table-RU tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+
+.table-RU tr:hover {
+  background-color: #f1f1f1;
+}
+
+
+.table-RU td,
+.table-RU th {
+  font-size: 14px;
+}
+
+
+
+
+
+
+
+
+
+
+
+.create-btn {
+  margin-bottom: 15px;
+  padding: 10px 15px;
+  background: #4facfe;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.create-btn:hover {
+  background: #3a8de0;
+}
+
+
+.actions {
+  display: flex;
+  gap: 5px;
+}
+
+
+.edit-btn {
+  background: #ffc107;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.edit-btn:hover {
+  background: #e0a800;
+}
+
+/* Delete button */
+.delete-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background: #b02a37;
+}
+
+
+.save-btn {
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.save-btn:hover {
+  background: #218838;
+}
+
+
+.verified-text {
+  color: green;
+  font-weight: bold;
+}
+
+.deleted-text {
+  color: red;
+  font-weight: bold;
+}
