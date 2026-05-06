@@ -1,6 +1,7 @@
+"use client"
 import { useState } from "react";
 import Navigation from "./Navigation";
-import "../styles/profile.css";
+import "../styles/profile.module.css";
 
 function Profile() {
   const savedUser = JSON.parse(localStorage.getItem("user"));
