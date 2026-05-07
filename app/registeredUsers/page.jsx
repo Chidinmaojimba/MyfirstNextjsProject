@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Navigation from "../../components/Navigation";
-import "../../styles/registeredUsers.module.css";
+import  "../../styles/registeredUsers.module.css";
 
 export default function RegisteredUsers() {
   const router = useRouter();
