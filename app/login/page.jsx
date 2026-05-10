@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Navigation from "../../components/Navigation";
+//import Navigation from "../../components/Navigation";
 
 export default function Login() {
   const router = useRouter();
@@ -33,8 +33,7 @@ export default function Login() {
 
   return (
     <div className="container">
-      <Navigation />
-
+      
       <div className="card">
         <h2>Login</h2>
 

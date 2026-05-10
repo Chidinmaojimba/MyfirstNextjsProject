@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Navigation from "../../components/Navigation";
+//import Navigation from "../../components/Navigation";
 
 export default function CreateUser() {
   const router = useRouter();
@@ -22,8 +22,6 @@ export default function CreateUser() {
 
   return (
     <div className="container">
-      <Navigation />
-
       <form onSubmit={handleSubmit}>
         <input value={name} onChange={(e) => setName(e.target.value)} />
         <button type="submit">Save</button>
@@ -31,3 +29,5 @@ export default function CreateUser() {
     </div>
   );
 }
+
+

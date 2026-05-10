@@ -8,12 +8,13 @@
 }
 
 .profile-image img {
-  width: 120px;
-  height: 120px;
+  width: 10px;
+  height: 100px;
   border-radius: 50%;
   object-fit: cover;
   margin-bottom: 10px;
 }
+
 
 .form-row {
   display: flex;
@@ -28,8 +29,8 @@
   border-radius: 8px;
 }
 
-/* Button */
-button {
+
+.btn {
   width: 100%;
   padding: 10px;
   background: #4facfe;
@@ -39,7 +40,7 @@ button {
   cursor: pointer;
 }
 
-button:hover {
+.btn:hover {
   background: #3a8dde;
 }
 

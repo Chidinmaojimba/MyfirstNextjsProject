@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import Navigation from "../../components/Navigation";
+//import Navigation from "../../components/Navigation";
 
 export default function Dashboard() {
   const router = useRouter();
@@ -20,9 +20,7 @@ export default function Dashboard() {
 
   return (
     <div className="container">
-      <Navigation />
-
-      <div className="card">
+    <div className="card">
         <h2>Dashboard</h2>
         <p>{user.name}</p>
         <p>{user.email}</p>

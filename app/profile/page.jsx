@@ -1,38 +1,165 @@
-"use client"
-import { useState } from "react";
-import Navigation from "./Navigation";
+// "use client"
+// import { useState } from "react";
+// //import Navigation from "../../components/Navigation";
+// import "../styles/profile.module.css";
+
+// function Profile() {
+//   const savedUser = JSON.parse(localStorage.getItem("user"));
+
+//   const [user, setUser] = useState(savedUser || {});
+//   const [message, setMessage] = useState("");
+    
+//   if (!savedUser) {
+//     return <h2>Please login to view profile</h2>;
+//   }
+
+  
+//   const handleChange = (e) => {
+//     setUser({ ...user, [e.target.name]: e.target.value });
+//   };
+
+  
+//   const handleImage = (e) => {
+//     const file = e.target.files[0];
+//     if (file) {
+//       const imageURL = URL.createObjectURL(file);
+//       setUser({ ...user, profilePic: imageURL });
+//     }
+//   };
+
+//   const handleSave = () => {
+//     localStorage.setItem("user", JSON.stringify(user));
+
+   
+//     const users = JSON.parse(localStorage.getItem("users")) || [];
+//     const updatedUsers = users.map((u) => 
+//       u.email === user.email ? user : u
+//     );
+
+//     localStorage.setItem("users", JSON.stringify(updatedUsers));
+
+//     setMessage("Profile updated successfully ✅");
+//   };
+
+//   return (
+//     <div className="container">
+      
+
+//       <div className="card profile-card">
+//         <h2>User Profile</h2>
+
+//         <div className="profile-image">
+//           <img
+//             src={
+//               user.profilePic ||
+//               "https://via.placeholder.com/120"
+//             }
+//             alt="Profile"
+//           />
+
+//           <input type="file" onChange={handleImage} />
+//         </div>
+
+//         {/* 🧾 FORM */}
+//         <div className="form-row">
+//           <input
+//             type="text"
+//             name="name"
+//             placeholder="Name"
+//             value={user.name || ""}
+//             onChange={handleChange}
+//           />
+
+//           <input
+//             type="email"
+//             name="email"
+//             placeholder="Email"
+//             value={user.email || ""}
+//             onChange={handleChange}
+//           />
+//         </div>
+
+//           <div className="form-row">
+//             <input
+//               type="number"
+//               name="age"
+//               placeholder="Age"
+//               value={user.age || ""}
+//               onChange={handleChange}
+//           />
+
+//           <input
+//             type="date"
+//             name="dob"
+//             value={user.dob || ""}
+//             onChange={handleChange}
+//           />
+//         </div>
+
+//         <button onClick={handleSave}>Save Changes</button>
+
+//         {message && <p className="success">{message}</p>}
+//       </div>
+//     </div>
+//   );
+// }
+
+// export default Profile;
+
+
+
+
+"use client";
+
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import "../styles/profile.module.css";
 
 function Profile() {
-  const savedUser = JSON.parse(localStorage.getItem("user"));
+  const router = useRouter();
 
-  const [user, setUser] = useState(savedUser || {});
+  const [user, setUser] = useState(null);
   const [message, setMessage] = useState("");
-    
-  if (!savedUser) {
-    return <h2>Please login to view profile</h2>;
+
+  // ✅ Protect page
+  useEffect(() => {
+    const savedUser = JSON.parse(localStorage.getItem("user"));
+
+    if (!savedUser) {
+      router.push("/login");
+    } else {
+      setUser(savedUser);
+    }
+  }, []);
+
+  // ⛔ Prevent rendering before user loads
+  if (!user) {
+    return null;
   }
 
-  
   const handleChange = (e) => {
     setUser({ ...user, [e.target.name]: e.target.value });
   };
 
-  
   const handleImage = (e) => {
     const file = e.target.files[0];
+
     if (file) {
       const imageURL = URL.createObjectURL(file);
-      setUser({ ...user, profilePic: imageURL });
+
+      setUser({
+        ...user,
+        profilePic: imageURL,
+      });
     }
   };
 
   const handleSave = () => {
     localStorage.setItem("user", JSON.stringify(user));
 
-   
     const users = JSON.parse(localStorage.getItem("users")) || [];
-    const updatedUsers = users.map((u) => 
+
+    const updatedUsers = users.map((u) =>
       u.email === user.email ? user : u
     );
 
@@ -43,8 +170,6 @@ function Profile() {
 
   return (
     <div className="container">
-      <Navigation />
-
       <div className="card profile-card">
         <h2>User Profile</h2>
 
@@ -60,7 +185,6 @@ function Profile() {
           <input type="file" onChange={handleImage} />
         </div>
 
-        {/* 🧾 FORM */}
         <div className="form-row">
           <input
             type="text"
@@ -79,13 +203,13 @@ function Profile() {
           />
         </div>
 
-          <div className="form-row">
-            <input
-              type="number"
-              name="age"
-              placeholder="Age"
-              value={user.age || ""}
-              onChange={handleChange}
+        <div className="form-row">
+          <input
+            type="number"
+            name="age"
+            placeholder="Age"
+            value={user.age || ""}
+            onChange={handleChange}
           />
 
           <input
@@ -96,9 +220,13 @@ function Profile() {
           />
         </div>
 
-        <button onClick={handleSave}>Save Changes</button>
+        <button onClick={handleSave}>
+          Save Changes
+        </button>
 
-        {message && <p className="success">{message}</p>}
+        {message && (
+          <p className="success">{message}</p>
+        )}
       </div>
     </div>
   );
